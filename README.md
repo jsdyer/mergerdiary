@@ -37,3 +37,5 @@ The Pages workflow refreshes on main pushes, manual runs and UTC cron `23 12 * *
 Scheduled runs publish the fresh build directly to Pages. To update the offline edition, commit a checked local refresh.
 
 Data Drawer opens #year=2025&closed=1 for a matching concluded-year chart. An optional outcome code further filters the report.
+
+The link below the year chart opens national concluded-review counts in Data Drawer. It carries the outcome and end year where applicable. Company searches stay in Merger Diary.

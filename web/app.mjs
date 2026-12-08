@@ -45,6 +45,14 @@ Promise.all([data(), data("config.json"), data("data/status.json")])
         }),
       );
     function draw() {
+      $("trend").href =
+        "https://coolcode.ca/datadrawer/?" +
+        new URLSearchParams({
+          drawer: "mergers",
+          id: o.value && o.value !== "Ongoing" ? o.value : "all",
+          ...(y.value ? { to: y.value + "-01" } : {}),
+        }) +
+        "#explore";
       let words = norm(q.value).split(/\s+/),
         all = rows.filter(
           (r) =>
