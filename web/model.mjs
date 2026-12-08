@@ -1,7 +1,10 @@
-// Keep transformations separate from the DOM so they can be tested directly.
-export function cleanLines(text) {
-  if (typeof text !== 'string') throw new TypeError('Expected text');
-  const lines = text.split(/\r\n|\r|\n/).map(line => line.trim()).filter(Boolean);
-  const unique = [...new Set(lines)];
-  return { text: unique.join('\n'), count: unique.length, removed: lines.length - unique.length };
+export const year = (r) => (r.end || r.start).slice(0, 4);
+export const duration = (r) =>
+  r.start && r.end.length === 10
+    ? (Date.parse(r.end) - Date.parse(r.start)) / 86400000
+    : null;
+export function totals(rows) {
+  let m = {};
+  for (let r of rows) m[year(r)] = (m[year(r)] || 0) + 1;
+  return m;
 }

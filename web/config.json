@@ -1,0 +1,16 @@
+{
+  "reports": [
+    "https://competition-bureau.canada.ca/en/mergers-and-acquisitions/report-concluded-merger-reviews",
+    "https://competition-bureau.canada.ca/en/mergers-and-acquisitions/archived-report-merger-reviews"
+  ],
+  "examples": ["Rogers", "Sobeys", "Google", "Getty"],
+  "outcomes": {
+    "ARC": "Advance ruling certificate",
+    "NAL": "No action letter",
+    "CA": "Consent agreement",
+    "JD": "Judicial decision",
+    "TA": "Parties abandoned the transaction",
+    "Other": "Other outcome",
+    "Ongoing": "Under review"
+  }
+}
