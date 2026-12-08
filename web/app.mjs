@@ -33,11 +33,14 @@ Promise.all([data(), data("config.json"), data("data/status.json")])
     q.value = p.get("q") || "";
     y.value = p.get("year") || "";
     o.value = p.get("outcome") || "";
+    const closed = $("closed");
+    closed.checked = p.get("closed") === "1";
     for (let name of [...c.examples, "Reset"])
       $("examples").append(
         btn(name, () => {
           q.value = name === "Reset" ? "" : name;
           y.value = o.value = "";
+          closed.checked = false;
           draw();
         }),
       );
@@ -45,13 +48,20 @@ Promise.all([data(), data("config.json"), data("data/status.json")])
       let words = norm(q.value).split(/\s+/),
         all = rows.filter(
           (r) =>
+            (!closed.checked || !!r.end) &&
             (!o.value || o.value === r.outcome) &&
             words.every((w) => norm(r.parties + " " + r.industry).includes(w)),
         ),
         hits = all.filter((r) => !y.value || M.year(r) === y.value),
         r = hits.find((a) => a.id === id) || hits[0];
       id = r?.id || "";
-      state({ q: q.value, year: y.value, outcome: o.value, id });
+      state({
+        closed: closed.checked ? "1" : "0",
+        q: q.value,
+        year: y.value,
+        outcome: o.value,
+        id,
+      });
       $("count").textContent = num(hits.length) + " matching reviews";
       $("more").hidden = limit >= hits.length;
       $("list").replaceChildren(
@@ -128,11 +138,13 @@ Promise.all([data(), data("config.json"), data("data/status.json")])
       d.lastChild.firstChild.onclick = (e) => {
         e.preventDefault();
         q.value = y.value = o.value = "";
+        closed.checked = false;
         draw();
         state({ id: r.id });
       };
     }
     q.oninput =
+      closed.onchange =
       y.onchange =
       o.onchange =
         () => {
